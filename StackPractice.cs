@@ -30,13 +30,13 @@ namespace AdirEf11th
             stks.Push("url8");
             stks.Push("url9");
 
-            stk2.Push(10);
-            stk2.Push(7);
-            stk2.Push(17);
-            stk2.Push(102);
-            stk2.Push(21);
-            stk2.Push(71);
             stk2.Push(1);
+            stk2.Push(10);
+            stk2.Push(21);
+            stk2.Push(57);
+            stk2.Push(70);
+            stk2.Push(21);
+            stk2.Push(12);
 
             //Console.WriteLine(Question5(stk));
             //Console.WriteLine(stk);
@@ -44,6 +44,10 @@ namespace AdirEf11th
             //Console.WriteLine(Question7(stks, "Back"));
             //Console.WriteLine(Question7(stks, "BackX"));
             //Console.WriteLine(Question8(stk, stk2));
+            //Console.WriteLine(Question9A(stk, 17));
+            //Console.WriteLine(Question9B(stk, 102));
+            //Console.WriteLine(Question10B(stk, stk2));
+            //Question11(stk2);
         }
 
         public static Stack<int> CopyStack(Stack<int> stk)
@@ -195,6 +199,86 @@ namespace AdirEf11th
             }
 
             return con;
+        }
+
+        public static bool Question9A(Stack<int> stk, int num) //O(n)
+        {
+            bool con = false;
+
+            while (!stk.IsEmpty())
+            {
+                if (stk.Pop() == num)
+                {
+                    con = true;
+                }
+            }
+
+            return con;
+        }
+
+        public static bool Question9B(Stack<int> stk, int num) //O(n)
+        {
+            bool con = false;
+            
+            if (!stk.IsEmpty())
+            {
+                con = stk.Pop() == num || Question9B(stk, num);
+            }
+
+            return con;
+        }
+
+        public static bool Question10B(Stack<int> stk1, Stack<int> stk2)
+        {
+            bool con = true;
+
+            if (!stk1.IsEmpty() && !stk2.IsEmpty())
+            {
+                con = stk1.Pop() == stk2.Pop() && Question10B(stk1, stk2);
+            }
+
+            if (!(stk1.IsEmpty() && stk2.IsEmpty()))
+            {
+                con = false;
+            }
+
+            return con;
+        }
+
+        public static void Question11(Stack<int> stk)
+        {
+            int val1, val2;
+            int incCount = 0, decCount = 0;
+
+            while (!stk.IsEmpty())
+            {
+                val1 = stk.Pop();
+                if (!stk.IsEmpty())
+                {
+                    val2 = stk.Top();
+                    if (val1 > val2)
+                    {
+                        incCount++;
+                    }
+                    else if (val1 < val2)
+                    {
+                        decCount++;
+                    }
+                }
+            }
+
+            if (incCount > decCount)
+            {
+                Console.WriteLine("There were more numbers in the increasing part of the stack.");
+            }
+            else if (decCount > incCount)
+            {
+                Console.WriteLine("There were more numbers in the decreasing part of the stack.");
+            }
+            else
+            {
+                Console.WriteLine("The amount of numbers in the increasing part of the stack and in the decreasing part of the stack is the same.");
+            }
         }
     }
 }
