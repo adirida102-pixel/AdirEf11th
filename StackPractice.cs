@@ -11,6 +11,7 @@ namespace AdirEf11th
             Stack<int> stk = new Stack<int>();
             Stack<string> stks = new Stack<string>();
             Stack<int> stk2 = new Stack<int>();
+            string str = "I love computer science";
 
             stk.Push(1);
             stk.Push(10);
@@ -48,6 +49,8 @@ namespace AdirEf11th
             //Console.WriteLine(Question9B(stk, 102));
             //Console.WriteLine(Question10B(stk, stk2));
             //Question11(stk2);
+            Console.WriteLine(Question15A(stk));
+            //Question16(str);
         }
 
         public static Stack<int> CopyStack(Stack<int> stk)
@@ -279,6 +282,81 @@ namespace AdirEf11th
             {
                 Console.WriteLine("The amount of numbers in the increasing part of the stack and in the decreasing part of the stack is the same.");
             }
+        }
+
+        public static int Question15A(Stack<int> stk)
+        {
+            int min = stk.Top();
+            int val = stk.Top();
+            Stack<int> temp = CopyStack(stk);
+
+            while (!temp.IsEmpty())
+            {
+                val = temp.Pop();
+
+                if (val <= min && !temp.IsEmpty())
+                {
+                    min = temp.Top();
+                }
+            }
+
+            return min;
+        }
+
+        public static void Question15B(Stack<int> stk)
+        {
+            Stack<int> copy = CopyStack(stk);
+            Stack<int> temp = new Stack<int>();
+            int min;
+
+            while (!stk.IsEmpty())
+            {
+                min = Question15A(stk);
+                temp = CopyStack(copy);
+                //
+            }
+            //TODO: the rest of this function, and the rest of the questions
+        }
+
+        public static void Question16(string str)
+        {
+            Stack<char> origin = new Stack<char>();
+            Stack<char> temp = new Stack<char>();
+            Stack<char> finish = new Stack<char>();
+            string result = "";
+
+            for (int i = str.Length - 1; i >= 0; i--)
+            {
+                origin.Push(str[i]);
+            }
+
+            while (!origin.IsEmpty())
+            {
+                for (int i = 0; i < 5 && !origin.IsEmpty(); i++)
+                {
+                    finish.Push(origin.Pop());
+                }
+                while (!temp.IsEmpty())
+                {
+                    finish.Push(temp.Pop());
+                }
+                while (!finish.IsEmpty())
+                {
+                    temp.Push(finish.Pop());
+                }
+            }
+
+            while (!temp.IsEmpty())
+            {
+                finish.Push(temp.Pop());
+            }
+
+            while (!finish.IsEmpty())
+            {
+                result += finish.Pop();
+            }
+
+            Console.WriteLine(result);
         }
     }
 }
