@@ -31,13 +31,13 @@ namespace AdirEf11th
             stks.Push("url8");
             stks.Push("url9");
 
-            stk2.Push(1);
-            stk2.Push(10);
+            stk2.Push(12);
+            stk2.Push(0);
             stk2.Push(21);
             stk2.Push(57);
             stk2.Push(70);
             stk2.Push(21);
-            stk2.Push(12);
+            stk2.Push(123);
 
             //Console.WriteLine(Question5(stk));
             //Console.WriteLine(stk);
@@ -49,7 +49,10 @@ namespace AdirEf11th
             //Console.WriteLine(Question9B(stk, 102));
             //Console.WriteLine(Question10B(stk, stk2));
             //Question11(stk2);
-            Console.WriteLine(Question15A(stk));
+            //Console.WriteLine(Question15A(stk2));
+            //Console.WriteLine(stk);
+            //Question15B(stk);
+            //Console.WriteLine(stk);
             //Question16(str);
         }
 
@@ -284,6 +287,46 @@ namespace AdirEf11th
             }
         }
 
+        public static void CFTQuestion13() //CFT = Code Follow Table
+        {
+            /*
+            
+            A:
+
+                  s      |     s2     |   temp1   |   temp2   |   x   | while #1 | while #2 | while #3 |  return  |       output       
+            ---------------------------------------------------------------------------------------------------------------------------
+              6, 30, 18  |            |           |           |       |   true   |          |          |          | s before: [18,30,6]
+            ---------------------------------------------------------------------------------------------------------------------------
+                6, 30    |            |    18     |    18     |  18   |   true   |          |          |          |                    
+            ---------------------------------------------------------------------------------------------------------------------------
+                  6      |            |  18, 30   |  18, 30   |  30   |   true   |          |          |          |                    
+            ---------------------------------------------------------------------------------------------------------------------------
+                  -      |            | 18, 30, 6 | 18, 30, 6 |   6   |  false   |   true   |          |          |                    
+            ---------------------------------------------------------------------------------------------------------------------------
+                  6      |            |  18, 30   |           |       |          |   true   |          |          |                    
+            ---------------------------------------------------------------------------------------------------------------------------
+                6, 30    |            |    18     |           |       |          |   true   |          |          |                    
+            ---------------------------------------------------------------------------------------------------------------------------
+              6, 30, 18  |            |     -     |           |       |          |  false   |   true   |          |                    
+            ---------------------------------------------------------------------------------------------------------------------------
+              6, 30, 18  |            |     6     |  18, 30   |       |          |          |   true   |          |                    
+            ---------------------------------------------------------------------------------------------------------------------------
+              6, 30, 18  |            |   6, 30   |    18     |       |          |          |   true   |          |                    
+            ---------------------------------------------------------------------------------------------------------------------------
+              6, 30, 18  |            | 6, 30, 18 |     -     |       |          |          |  false   |6, 30, 18 |                    
+            ---------------------------------------------------------------------------------------------------------------------------
+              6, 30, 18  | 6, 30, 18  |           |           |       |          |          |          |          | s after: [18,30,6] 
+            ---------------------------------------------------------------------------------------------------------------------------
+              6, 30, 18  | 6, 30, 18  |           |           |       |          |          |          |          | the new stack: [18,30,6]
+
+            B:
+
+            The function is used to make a new stack using a given stack, while also keeping the original stack given as the parameter.
+            The stacks used in the function are generic.
+
+            */
+        }
+
         public static int Question15A(Stack<int> stk)
         {
             int min = stk.Top();
@@ -293,10 +336,9 @@ namespace AdirEf11th
             while (!temp.IsEmpty())
             {
                 val = temp.Pop();
-
-                if (val <= min && !temp.IsEmpty())
+                if (val < min)
                 {
-                    min = temp.Top();
+                    min = val;
                 }
             }
 
@@ -305,17 +347,40 @@ namespace AdirEf11th
 
         public static void Question15B(Stack<int> stk)
         {
-            Stack<int> copy = CopyStack(stk);
             Stack<int> temp = new Stack<int>();
+            Stack<int> sorted = new Stack<int>();
             int min;
+            int val;
+            bool flag;
 
             while (!stk.IsEmpty())
             {
                 min = Question15A(stk);
-                temp = CopyStack(copy);
-                //
+                flag = true;
+                while (flag && !stk.IsEmpty())
+                {
+                    val = stk.Top();
+                    if (val != min)
+                    {
+                        temp.Push(stk.Pop());
+                    }
+                    else
+                    {
+                        flag = false;
+                    }
+                }
+                stk.Pop();
+                while (!temp.IsEmpty())
+                {
+                    stk.Push(temp.Pop());
+                }
+                sorted.Push(min);
             }
-            //TODO: the rest of this function, and the rest of the questions
+
+            while (!sorted.IsEmpty())
+            {
+                stk.Push(sorted.Pop());
+            }    
         }
 
         public static void Question16(string str)

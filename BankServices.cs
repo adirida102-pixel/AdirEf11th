@@ -15,16 +15,19 @@ namespace AdirEf11th
             //BasicAccount[] accounts = new BasicAccount[7];
             //BankServices services = new BankServices(accounts);
             ////Console.WriteLine(services);
-            //accounts[0] = new BasicAccount(0, 0, 0, "0");
+            //accounts[0] = new BusinessAccount(0, 0, 0, "0", 1000, "hi");
+            //accounts[0].Deposit(122);
             //services.SetAccounts(accounts);
             ////Console.WriteLine(services);
-            //BasicAccount a1 = new BasicAccount(22, 22, 22, "22");
-            //services.Add(a1);
+            //BusinessAccount ba01 = new BusinessAccount(22, 22, 22, "22", 101, "hey");
+            //ba01.Deposit(10001);
+            //services.Add(ba01);
             ////Console.WriteLine(services.Add(a1));
             ////Console.WriteLine(services);
             ////Console.WriteLine(services.ShowAccountInfo(22));
-            //BasicAccount a2 = new BasicAccount(34, 56, 789, "22");
-            //services.Add(a2);
+            //BusinessAccount ba02 = new BusinessAccount(34, 56, 789, "22", 11111, "hello");
+            //ba02.Deposit(101010);
+            //services.Add(ba02);
             ////Console.WriteLine(services.OwnerAccountCount(789));
             ////BasicAccount[] accs22 = services.AllOwnerAccounts("22");
             ////for (int i = 0; i < accs22.Length; i++)
@@ -64,6 +67,22 @@ namespace AdirEf11th
             ////for (int i = 0; i < suggestedLoan.Length; i++)
             ////{
             ////    Console.WriteLine(suggestedLoan[i]);
+            ////}
+
+            ////Node<BusinessAccount> wealthSort = services.GetBusinessByWealthValue();
+            ////while (wealthSort != null)
+            ////{
+            ////    Console.WriteLine(wealthSort.GetValue());
+            ////    Console.WriteLine();
+            ////    wealthSort = wealthSort.GetNext();
+            ////}
+
+            ////Node<SavingAccount> dateSort = services.GetSavingByDueDate();
+            ////while (dateSort != null)
+            ////{
+            ////    Console.WriteLine(dateSort.GetValue());
+            ////    Console.WriteLine();
+            ////    dateSort = dateSort.GetNext();
             ////}
         }
 
@@ -404,12 +423,57 @@ namespace AdirEf11th
             return suggestedAccs;
         }
 
-        //TODO:
-        //Question 17
-        //Both functions
-        //GetBusinessByWealthValue
-        //and
-        //GetSavingByDueDate
+        public Node<BusinessAccount> GetBusinessByWealthValue()
+        {
+            Node<IComparable> bAccs = null;
+            Node<IComparable> sorted = null;
+            Node<BusinessAccount> sortedB = null;
+            BasicAccount crntAcc;
+
+            for (int i = 0; i < this.GetAccounts().Length; i++)
+            {
+                crntAcc = this.GetAccounts()[i];
+                if (crntAcc is BusinessAccount)
+                {
+                    bAccs = new Node<IComparable>((BusinessAccount)crntAcc, bAccs);
+                }
+            }
+
+            sorted = SortServices.SortLinkedList(bAccs);
+            while (sorted != null)
+            {
+                sortedB = new Node<BusinessAccount>((BusinessAccount)(sorted.GetValue()), sortedB);
+                sorted = sorted.GetNext();
+            }
+
+            return sortedB;
+        }
+
+        public Node<SavingAccount> GetSavingByDueDate()
+        {
+            Node<IComparable> sAccs = null;
+            Node<IComparable> sorted = null;
+            Node<SavingAccount> sortedS = null;
+            BasicAccount crntAcc;
+
+            for (int i = 0; i < this.GetAccounts().Length; i++)
+            {
+                crntAcc = this.GetAccounts()[i];
+                if (crntAcc is SavingAccount)
+                {
+                    sAccs = new Node<IComparable>((SavingAccount)crntAcc, sAccs);
+                }
+            }
+
+            sorted = SortServices.SortLinkedList(sAccs);
+            while (sorted != null)
+            {
+                sortedS = new Node<SavingAccount>((SavingAccount)(sorted.GetValue()), sortedS);
+                sorted = sorted.GetNext();
+            }
+
+            return sortedS;
+        }
 
         public override string ToString()
         {
