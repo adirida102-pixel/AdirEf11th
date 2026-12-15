@@ -13,7 +13,8 @@
             //UnitTest.Run();
             //NodePractice.Run();
             //ListAndDict.ListsAndDictionaries_UT();
-            StackPractice.StackPractice_UT();
+            //StackPractice.StackPractice_UT();
+            QueuePractice.QueuePractice_UT();
         }
     }
 }
