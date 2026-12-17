@@ -154,6 +154,15 @@ namespace AdirEf11th
 
             return result;
         } //O(n), there are only normal loops.
-        //public static (question 2B
+        public static int ConvertTime(Time time)
+        {
+            int secs = time.GetHour() * 3600 + time.GetMinute() * 60 + time.GetSecond();
+            return secs;
+        }
+        public static void Question2B(Queue<Time> q)
+        {
+            int place = 1;
+            //TODO: this function
+        }
     }
 }
