@@ -26,9 +26,10 @@ namespace AdirEf11th
             times.Insert(new Time(1, 33, 1));
 
             //Console.WriteLine(TwoSum(kuwewe, 7));
-            Console.WriteLine(Question2A(times));
+            //Console.WriteLine(Question2A(times));
+            Question2B(times);
         }
-
+        
         public static bool TwoSum(Queue<int> q, int x)
         {
             Queue<int> temp = new Queue<int>();
@@ -161,8 +162,39 @@ namespace AdirEf11th
         }
         public static void Question2B(Queue<Time> q)
         {
-            int place = 1;
-            //TODO: this function
+            Queue<Time> q2 = new Queue<Time>();
+            Time t1, t2;
+            int place = 1, closestPlace = 1;
+            int timeDiff = 0, minTime = 0;
+
+            while (!q.IsEmpty())
+            {
+                t1 = new Time(q.Head().GetHour(), q.Head().GetMinute(), q.Head().GetSecond());
+                q.Remove();
+                if (!q.IsEmpty())
+                {
+                    t2 = new Time(q.Head().GetHour(), q.Head().GetMinute(), q.Head().GetSecond());
+                    q2.Insert(t1);
+                    q2.Insert(t2);
+                    timeDiff = ConvertTime(Question2A(q2));
+
+                    if (place == 1)
+                    {
+                        minTime = timeDiff;
+                    }
+
+                    if (timeDiff < minTime)
+                    {
+                        minTime = timeDiff;
+                        closestPlace = place;
+                    }
+                    q2.Remove();
+                    q2.Remove();
+                }
+                place++;
+            }
+
+            Console.WriteLine($"The two runners with the closest finish time difference are runners #{closestPlace} and #{closestPlace + 1}.");
         }
     }
 }
